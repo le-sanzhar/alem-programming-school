@@ -1,0 +1,27 @@
+# Compiled Go binaries (built with `go build -o <name> .`)
+bitmap/bitmap
+bitmap/bitmap.exe
+triple-s/triple-s
+creditcard/creditcard
+markov-chain/markovchain
+a-library-for-others/library
+bootcamp-go-master/**/bootcamp-go
+crunch01/crunch01
+crunch03/crunch03
+
+# Generic binary/build patterns
+*.exe
+*.dll
+*.so
+*.test
+*.out
+
+# Generated / runtime data
+*.db
+bitmap/output*.bmp
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
