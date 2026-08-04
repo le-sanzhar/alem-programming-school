@@ -1,0 +1,40 @@
+package bootcamp
+
+func SliceMatrixRotateN(matrix [][]rune, turns int) {
+  n := len(matrix)
+
+  // Проверка, что матрица является квадратной
+  for _, row := range matrix {
+    if len(row) != n {
+      return
+    }
+  }
+
+  // Определяем количество поворотов в правильном диапазоне (0-3)
+  turns = (turns % 4 + 4) % 4
+
+  if turns > 0 {
+    // Выполняем поворот вправо нужное количество раз
+    for i := 0; i < turns; i++ {
+      SliceMatrixRotateClockwise(matrix)
+    }
+  }
+}
+
+func SliceMatrixRotateClockwise(matrix [][]rune) {
+  n := len(matrix)
+  if n == 0 || len(matrix[0]) == 0 {
+    return
+  }
+
+  // Поворот по часовой стрелке
+  for i := 0; i < n/2; i++ {
+    for j := i; j < n-i-1; j++ {
+      temp := matrix[i][j]
+      matrix[i][j] = matrix[n-j-1][i]
+      matrix[n-j-1][i] = matrix[n-i-1][n-j-1]
+      matrix[n-i-1][n-j-1] = matrix[j][n-i-1]
+      matrix[j][n-i-1] = temp
+    }
+  }
+}

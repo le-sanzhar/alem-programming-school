@@ -1,0 +1,21 @@
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "usage: $0 dir_path"
+    exit 1
+fi
+
+if [ ! -d "$1" ]; then
+    echo "error: $1 is not a directory"
+    exit 1
+fi
+
+
+line_count=0
+
+
+while IFS= read -r -d '' file; do
+    lines=$(grep -cv '^\s*$' "$file") # Подсчет строк, исключая пустые строки
+    line_count=$((line_count + lines))
+done < <(find "$1" -type f ! -path "*/node_modules/*" ! -path "*/build/*" ! -path "*/dest/*" ! -path "*/.git/*" -print0)
+echo "$line_count"
